@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+# Cloudflare build output and local state
+.open-next/
+.wrangler/
+.dev.vars
+cloudflare-env.d.ts
+
+# secrets — only .env.example is committed
+.env
+.env*.local
+.env.production
+
+.DS_Store
+Thumbs.db
+npm-debug.log*

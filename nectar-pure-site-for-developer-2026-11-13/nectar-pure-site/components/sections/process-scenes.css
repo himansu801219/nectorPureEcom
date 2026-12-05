@@ -1,0 +1,164 @@
+/* Small looping illustrations for "How we keep it pure". Every scene also reads well as
+   a still picture, because reduced motion stops these animations at their base state. */
+.ps[data-paused="true"] * { animation-play-state: paused !important; }
+
+.ps-spin { animation: ps-spin 1s linear infinite; }
+.ps-spin-slow { animation: ps-spin 14s linear infinite; }
+.ps-spin-back { animation: ps-spin 2.4s linear infinite reverse; }
+.ps-sway { animation: ps-sway 3.4s ease-in-out infinite; }
+.ps-cloud { animation: ps-cloud 26s linear infinite; }
+.ps-pulse { animation: ps-pulse 2.4s ease-in-out infinite; }
+.ps-blink { animation: ps-blink 1.2s steps(2, jump-none) infinite; }
+.ps-jiggle { animation: ps-jiggle 0.5s ease-in-out infinite; }
+.ps-flow { stroke-dasharray: 10 12; animation: ps-flow 1s linear infinite; }
+.ps-belt { stroke-dasharray: 6 6; animation: ps-belt 0.5s linear infinite; }
+.ps-rise { animation: ps-rise 2.6s ease-out infinite; }
+
+/* 1. Farm: the farmer reaches into the plant and a chilli drops into the basket. */
+.ps-farm-arm { animation: ps-farm-arm 2.6s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+.ps-farm-drop { animation: ps-farm-drop 2.6s cubic-bezier(0.5, 0, 0.9, 0.6) infinite; }
+
+/* 2. Hand-picking: tray to bowl, with the spice carried in the hand. */
+.ps-pick-arm { animation: ps-pick-arm 3.6s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+.ps-pick-held { animation: ps-pick-held 3.6s linear infinite; }
+.ps-pick-drop { animation: ps-pick-drop 3.6s ease-in infinite; }
+.ps-sparkle { animation: ps-sparkle 3.6s ease-out infinite; }
+
+/* 4. Hammer mill */
+.ps-fall { animation: ps-fall 1.8s cubic-bezier(0.5, 0, 0.9, 0.7) infinite; }
+.ps-powder { animation: ps-powder 0.9s cubic-bezier(0.5, 0, 0.9, 0.7) infinite; }
+
+/* 5. Packing: every part shares one 3.2 s cycle so it all lines up. */
+.ps-step { animation: ps-step 3.2s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+.ps-fill { animation: ps-fill 3.2s linear infinite; }
+.ps-seal { animation: ps-seal 3.2s ease-in-out infinite; }
+.ps-roller { animation: ps-roller 3.2s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+
+/* "Honest masala" cards */
+.ws-in { animation: ws-in 3.6s cubic-bezier(0.5, 0, 0.75, 0.6) infinite; }
+.ws-cross { stroke-dasharray: 1; animation: ws-cross 3.6s ease-out infinite; }
+.ws-tick { stroke-dasharray: 1; animation: ws-tick 3.6s ease-out infinite; }
+.ws-grow { animation: ws-grow 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.ws-stamp { animation: ws-stamp 3.6s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+.ws-ink { animation: ws-ink 3.6s linear infinite; }
+.ws-beat { animation: ws-beat 3.6s ease-in-out infinite; }
+
+@keyframes ws-in {
+  0% { transform: translate(var(--dx), var(--dy)) rotate(-30deg) scale(1); opacity: 0; }
+  14% { opacity: 1; }
+  78% { opacity: 1; }
+  92%, 100% { transform: translate(0, 0) rotate(160deg) scale(0.5); opacity: 0; }
+}
+@keyframes ws-cross {
+  0%, 15% { stroke-dashoffset: 1; opacity: 0; }
+  16% { stroke-dashoffset: 1; opacity: 1; }
+  44%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ws-tick {
+  0%, 29% { stroke-dashoffset: 1; opacity: 0; }
+  30% { stroke-dashoffset: 1; opacity: 1; }
+  52%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ws-grow {
+  0% { transform: scale(0.15); opacity: 0; }
+  12% { opacity: 1; }
+  55%, 88% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes ws-stamp {
+  0%, 18% { transform: translateY(-46px) scale(1.25); opacity: 0; }
+  30% { transform: translateY(-46px) scale(1.25); opacity: 1; }
+  42%, 52% { transform: translateY(0) scale(1); opacity: 1; }
+  66%, 100% { transform: translateY(-46px) scale(1.25); opacity: 0; }
+}
+@keyframes ws-ink {
+  0%, 41% { opacity: 0; transform: scale(0.8); }
+  44%, 88% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes ws-beat {
+  0%, 60%, 100% { transform: scale(1); }
+  76% { transform: scale(1.09); }
+  86% { transform: scale(0.98); }
+}
+
+@keyframes ps-spin { to { transform: rotate(360deg); } }
+@keyframes ps-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes ps-cloud { from { transform: translateX(-140px); } to { transform: translateX(520px); } }
+@keyframes ps-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes ps-blink { from { opacity: 1; } to { opacity: 0.2; } }
+@keyframes ps-jiggle { 0%, 100% { transform: translateX(-1.2px); } 50% { transform: translateX(1.2px); } }
+@keyframes ps-flow { to { stroke-dashoffset: -22; } }
+@keyframes ps-belt { to { stroke-dashoffset: -12; } }
+@keyframes ps-rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.8; }
+  100% { transform: translateY(-34px) scale(1.5); opacity: 0; }
+}
+
+@keyframes ps-farm-arm {
+  0%, 100% { transform: rotate(24deg); }
+  35%, 55% { transform: rotate(62deg); }
+}
+@keyframes ps-farm-drop {
+  0%, 52% { transform: translateY(0); opacity: 0; }
+  54% { transform: translateY(0); opacity: 1; }
+  82% { transform: translateY(58px); opacity: 1; }
+  86%, 100% { transform: translateY(58px); opacity: 0; }
+}
+
+@keyframes ps-pick-arm {
+  0%, 12% { transform: translateY(0) rotate(52deg); }
+  42% { transform: translateY(-26px) rotate(0deg); }
+  68%, 78% { transform: translateY(0) rotate(-54deg); }
+  100% { transform: translateY(0) rotate(52deg); }
+}
+@keyframes ps-pick-held {
+  0%, 11% { opacity: 0; }
+  13%, 72% { opacity: 1; }
+  74%, 100% { opacity: 0; }
+}
+@keyframes ps-pick-drop {
+  0%, 72% { transform: translateY(0); opacity: 0; }
+  74% { transform: translateY(0); opacity: 1; }
+  86% { transform: translateY(20px); opacity: 1; }
+  90%, 100% { transform: translateY(20px); opacity: 0; }
+}
+@keyframes ps-sparkle {
+  0%, 84% { transform: scale(0); opacity: 0; }
+  90% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.6); opacity: 0; }
+}
+
+@keyframes ps-fall {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(66px) rotate(160deg); opacity: 0; }
+}
+@keyframes ps-powder {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(26px); opacity: 0.2; }
+}
+
+@keyframes ps-step {
+  0% { transform: translateX(0); }
+  26%, 100% { transform: translateX(150px); }
+}
+@keyframes ps-fill {
+  0%, 30% { opacity: 0; }
+  36%, 86% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+@keyframes ps-seal {
+  0%, 36% { transform: translateY(0); }
+  50%, 66% { transform: translateY(46px); }
+  82%, 100% { transform: translateY(0); }
+}
+@keyframes ps-roller {
+  0% { transform: rotate(0); }
+  26%, 100% { transform: rotate(540deg); }
+}

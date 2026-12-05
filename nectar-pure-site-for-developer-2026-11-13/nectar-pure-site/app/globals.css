@@ -1,0 +1,490 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Brand tokens — the ONLY UI colours on the site.
+   Sampled from logo.png / pack-front.png:
+     pouch green  #1E5631 (matches)      tagline red  #B5121B (sampled #C41A1D, kept darker for contrast)
+     PURE badge   sampled #0F9410 → --pure-green #13941B (the spec's #2E9E3F was noticeably duller)
+   ------------------------------------------------------------------ */
+:root {
+  --forest: #1e5631;
+  --forest-deep: #123a20;
+  --pure-green: #13941b;
+  --leaf: #e8f3ea;
+  --ink: #111111;
+  --purity-red: #b5121b;
+  --white: #ffffff;
+  --cream: #faf7f2;
+
+  /* Natural spice colours — food illustrations and 3D particles only, never UI. */
+  --spice-chilli: #c4301c;
+  --spice-turmeric: #e9a81f;
+  --spice-cumin: #7a5230;
+  --spice-coriander: #b99a62;
+
+  --radius-card: 1.25rem;
+  --header-h: 4.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-mukta: "Mukta Tagline";
+}
+
+/* Mukta, cut down to the letters of the Hindi tagline "शुद्धता का स्वाद" (11 KB instead of 137 KB).
+   If you change content/site-copy.ts → taglineHindi, regenerate these files: see UPDATING.md. */
+@font-face {
+  font-family: "Mukta Tagline";
+  src: url("/fonts/mukta-500-tagline.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Mukta Tagline";
+  src: url("/fonts/mukta-700-tagline.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
+@theme {
+  /* Wipe Tailwind's default palette so off-brand colours can't sneak in. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-forest: #1e5631;
+  --color-forest-deep: #123a20;
+  --color-pure-green: #13941b;
+  --color-leaf: #e8f3ea;
+  --color-ink: #111111;
+  --color-purity-red: #b5121b;
+  --color-white: #ffffff;
+  --color-cream: #faf7f2;
+
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-kaushan), cursive;
+  --font-hindi: var(--font-mukta), var(--font-dm-sans), sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-soft: 0 30px 60px -20px rgb(18 58 32 / 0.25), 0 12px 24px -12px rgb(17 17 17 / 0.12);
+  --shadow-lift: 0 40px 80px -24px rgb(18 58 32 / 0.35), 0 16px 32px -16px rgb(17 17 17 / 0.18);
+  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 20px 50px -10px rgb(19 148 27 / 0.45);
+
+  --text-hero: clamp(2.75rem, 1.55rem + 5.6vw, 6rem);
+  --text-hero--line-height: 0.98;
+  --text-display: clamp(2.1rem, 1.4rem + 3.2vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.55;
+
+  --animate-scroll-hint: scroll-hint 1.8s var(--ease-out) infinite;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--header-h);
+    overflow-x: clip;
+  }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--pure-green); color: var(--white); }
+
+  /* Visible, high-contrast focus ring on both light and dark sections. */
+  :focus-visible {
+    outline: 3px solid var(--pure-green);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--white);
+    border-radius: 6px;
+  }
+  button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+  img { user-select: none; -webkit-user-drag: none; }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: max(1rem, env(safe-area-inset-left));
+    padding-inline-end: max(1rem, env(safe-area-inset-right));
+    box-sizing: border-box;
+  }
+  @media (min-width: 768px) {
+    .container-x { padding-inline: 2rem; }
+  }
+
+  .section-pad { padding-block: clamp(4.5rem, 3rem + 7vw, 9rem); }
+
+  /* Dark green surface with radial depth and film grain. */
+  .surface-forest {
+    position: relative;
+    isolation: isolate;
+    color: var(--white);
+    background: radial-gradient(120% 90% at 50% 35%, var(--forest) 0%, var(--forest-deep) 75%);
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Soft glows and floor shadows drawn as gradients. They look like the blurred
+     circles they replace, but a CSS blur filter on a large element makes budget
+     phone GPUs work hard on every frame, which delayed the first paint. */
+  .glow-green {
+    background: radial-gradient(
+      closest-side,
+      rgb(19 148 27 / 0.25),
+      rgb(19 148 27 / 0.21) 35%,
+      rgb(19 148 27 / 0.125) 58%,
+      rgb(19 148 27 / 0.04) 80%,
+      transparent
+    );
+  }
+  .glow-white {
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.55) 45%, rgb(255 255 255 / 0.2) 75%, transparent);
+  }
+  .floor-shadow {
+    background: radial-gradient(closest-side, rgb(17 17 17 / 0.25), rgb(17 17 17 / 0.18) 50%, transparent);
+  }
+
+  /* Oval from the logo — reused for labels and the cursor. */
+  .oval-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px / 70%;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* "PURE" badge motif (white text only at large bold sizes for contrast). */
+  .pure-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+    background: var(--pure-green);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.1em 0.45em;
+  }
+
+  /* Visible placeholder for anything that still needs real data. */
+  .fill-mark {
+    outline: 1.5px dashed var(--purity-red);
+    outline-offset: 2px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--purity-red) 7%, transparent);
+  }
+  .surface-forest .fill-mark { outline-color: var(--white); background: rgb(255 255 255 / 0.08); }
+
+  .veg-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid var(--pure-green);
+    border-radius: 3px;
+    background: var(--white);
+    flex: none;
+  }
+  .veg-mark::after {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 999px;
+    background: var(--pure-green);
+  }
+
+  /* Solution section: spices float at hand-placed spots, then the 3D scene takes over. */
+  .solution-section { --slot: min(19vw, 10.5svh); }
+  @media (min-width: 768px) {
+    .solution-section { --slot: min(11vw, 17svh); }
+  }
+  .sol-slot {
+    position: absolute;
+    left: var(--mx);
+    top: var(--my);
+    width: var(--slot);
+    height: var(--slot);
+    margin-left: calc(var(--slot) / -2);
+    margin-top: calc(var(--slot) / -2);
+  }
+  @media (min-width: 768px) {
+    .sol-slot { left: var(--x); top: var(--y); }
+  }
+  .sol-label {
+    position: absolute;
+    top: 102%;
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 700;
+    /* At least 12px on phones, so the spice names stay readable. */
+    font-size: clamp(0.75rem, 0.55rem + 0.42vw, 1rem);
+    color: var(--white);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
+  }
+  .sol-word {
+    position: absolute;
+    inset-inline: 0;
+    margin-top: -0.6em;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(4.25rem, 21vw, 19rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(255 255 255 / 0.3);
+    pointer-events: none;
+  }
+  .sol-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 130vmax;
+    height: 130vmax;
+    margin: -65vmax 0 0 -65vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 214 140 / 0.34), rgb(46 158 63 / 0.34) 24%, rgb(30 120 50 / 0.12) 42%, rgb(30 120 50 / 0) 62%);
+    pointer-events: none;
+  }
+  .sol-pouch {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58%;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+  }
+  .sol-pouch-size { width: min(54vw, calc(46svh * 0.68)); }
+  @media (min-width: 768px) {
+    .sol-pouch-size { width: min(26vw, calc(50svh * 0.68)); }
+  }
+
+  /* Dish carousel. The base styles are a plain swipe row; Dishes.tsx sets data-carousel="on" for the scroll-driven version. */
+  .dish-section { --dish-w: min(64vw, 33svh); }
+  @media (min-width: 1024px) {
+    .dish-section { --dish-w: min(28vw, 38svh, 25rem); }
+  }
+  .dish-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 calc(50vw - var(--dish-w) / 2) calc(var(--dish-w) * 0.14);
+  }
+  .dish-card {
+    position: relative;
+    flex: none;
+    width: var(--dish-w);
+    height: calc(var(--dish-w) * 1.26);
+    scroll-snap-align: center;
+  }
+  [data-carousel="on"] .dish-track {
+    display: block;
+    position: relative;
+    overflow: visible;
+    height: calc(var(--dish-w) * 1.36);
+    padding: 0;
+  }
+  [data-carousel="on"] .dish-card {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    margin-left: calc(var(--dish-w) / -2);
+    transform-origin: 50% 55%;
+    will-change: transform;
+  }
+  .dish-face {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--dish-w) * 0.075);
+    background: radial-gradient(120% 90% at 50% 12%, var(--forest), var(--forest-deep));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 28px 50px -18px rgb(18 58 32 / 0.55), 0 10px 20px -10px rgb(17 17 17 / 0.28);
+  }
+  .dish-title {
+    padding-top: calc(var(--dish-w) * 0.085);
+    text-align: center;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: calc(var(--dish-w) * 0.118);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 14px rgb(0 0 0 / 0.28);
+  }
+  .dish-bowl {
+    position: absolute;
+    left: 1%;
+    right: 1%;
+    bottom: -9%;
+    transform-origin: 50% 48.5%;
+    will-change: transform;
+  }
+  .dish-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    color: var(--forest);
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px rgb(30 86 49 / 0.22);
+    transition: background-color 0.25s, color 0.25s, opacity 0.25s;
+  }
+  .dish-arrow:hover:not(:disabled) { background: var(--forest); color: var(--white); }
+  .dish-arrow:disabled { opacity: 0.35; cursor: default; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+/* ---------------- Skeleton loading animations ---------------- */
+@keyframes skeleton-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(18 58 32 / 0.07);
+}
+
+.skeleton-shimmer::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: skeleton-shimmer 1.8s infinite ease-in-out;
+  content: "";
+}
+
+.skeleton-dark {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.skeleton-dark::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* ---------------- Preloader (pure CSS timing; JS only shortens it) ---------------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  /* Hard cap: fully gone by 0.6s even if JavaScript never runs. */
+  animation: preloader-out 0.25s var(--ease-expo) 0.5s forwards;
+}
+.preloader[data-done="true"] { animation: preloader-out 0.25s var(--ease-expo) forwards; pointer-events: none; }
+html[data-seen] .preloader { display: none; }
+.preloader-oval { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.4s var(--ease-out) 0.05s forwards; }
+.preloader-brand { opacity: 0; transform: translateY(8px); animation: rise 0.3s var(--ease-out) 0.2s forwards; }
+.preloader-tag { clip-path: inset(0 100% 0 0); animation: write 0.35s var(--ease-out) 0.35s forwards; }
+.preloader-bar { transform-origin: left; transition: transform 0.25s var(--ease-out); }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes write { to { clip-path: inset(0 0 0 0); } }
+@keyframes preloader-out { to { opacity: 0; visibility: hidden; } }
+@keyframes pouch-float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-12px) rotate(1.2deg); }
+}
+@keyframes scroll-hint {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* ---------------- Hero intro (pure CSS so it needs no JavaScript) ----------------
+   Waits for the preloader on a first visit; starts almost at once on repeat visits. */
+.hero-in { animation: hero-rise 1s var(--ease-expo) both; animation-delay: calc(1.3s + var(--i, 0) * 80ms); }
+.hero-line { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero-line > span { display: block; animation: hero-line 1.15s var(--ease-expo) both; animation-delay: calc(1.05s + var(--i, 0) * 90ms); }
+html[data-seen] .hero-in { animation-delay: calc(0.3s + var(--i, 0) * 80ms); }
+html[data-seen] .hero-line > span { animation-delay: calc(0.08s + var(--i, 0) * 90ms); }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes hero-line { from { transform: translateY(115%); } }
+
+/* ---------------- Lenis ---------------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------------- Split text masks ---------------- */
+.split-line { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* ---------------- Custom cursor (desktop only) ---------------- */
+.cursor { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cursor { display: block; }
+  html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+  html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: auto; }
+}
+
+/* ---------------- Reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.12s !important;
+    scroll-behavior: auto !important;
+  }
+}

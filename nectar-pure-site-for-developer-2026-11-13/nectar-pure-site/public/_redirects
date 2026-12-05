@@ -1,0 +1,29 @@
+# Cloudflare redirects: old or commonly guessed addresses → the real page (301 = permanent).
+# Format: /from  /to  301   (one rule per line, checked top to bottom)
+#
+# www → non-www is NOT done here (this file only sees the path, not the domain).
+# It is handled by next.config.ts and, best, by a Cloudflare Redirect Rule: see DEPLOY.md, step 6.
+
+/index.html            /                  301
+/home                  /                  301
+/shop                  /#buy              301
+/buy                   /#buy              301
+/order                 /#buy              301
+/product               /#buy              301
+
+/privacy               /privacy-policy    301
+/privacy.html          /privacy-policy    301
+/refund                /refund-policy     301
+/refunds               /refund-policy     301
+/returns               /refund-policy     301
+/cancellation          /refund-policy     301
+/cancellation-policy   /refund-policy     301
+/return-policy         /refund-policy     301
+/shipping              /shipping-policy   301
+/delivery              /shipping-policy   301
+/terms-and-conditions  /terms             301
+/terms-of-service      /terms             301
+/tos                   /terms             301
+/contact-us            /contact           301
+/about-us              /about             301
+/track-order           /track             301

@@ -1,0 +1,27 @@
+// Cloudflare Workers settings for the live site (read by Wrangler / Cloudflare's build).
+// Secrets (Razorpay, Supabase, ...) are NOT stored here: add them in the Cloudflare
+// dashboard → Workers & Pages → nectar-pure → Settings → Variables and Secrets. See DEPLOY.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nectar-pure",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Lets the site call itself (used by the OpenNext adapter's caching).
+    { "binding": "WORKER_SELF_REFERENCE", "service": "nectar-pure" }
+  ],
+  // Resizes product photos for each screen size (Cloudflare Images; free plan includes 5,000 a month,
+  // and each size is made once and then cached).
+  "images": { "binding": "IMAGES" },
+  // Global limits per visitor IP, shared by every Cloudflare location (on top of the per-route limits).
+  "ratelimits": [
+    { "name": "RL_API", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RL_STRICT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}
